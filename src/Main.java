@@ -1,5 +1,3 @@
-import java.io.*;
-
 void main() {
     double etudeHours;
     double otmHours;
@@ -20,21 +18,39 @@ void main() {
         otherHours = 0.0;
     }
 
-    // TODO:
-    // handle invalid category decisions
-    // handle invalid Y/N inputs
+    // Create the scanner
+    Scanner in = new Scanner(System.in);
 
+    // Main running loop handling adding and viewing hours
     String response;
     do {
         IO.println("Add hours, view hours, or exit program?");
-        response = IO.readln("[1 - Add/2 - View/3 - Exit]\n");
+        IO.println("[1 - Add/2 - View/3 - Exit]");
+        response = in.nextLine();
         if (response.equals("1")) {
             IO.println("Choose a category:");
-            switch (IO.readln("[1 - Etudes/2 - OTM/3 - Choreography/4 - Other]\n")) {
-                case "1" -> etudeHours += Double.parseDouble(IO.readln("How many hours?\n"));
-                case "2" -> otmHours += Double.parseDouble(IO.readln("How many hours?\n"));
-                case "3" -> choreoHours += Double.parseDouble(IO.readln("How many hours?\n"));
-                case "4" -> otherHours += Double.parseDouble(IO.readln("How many hours?\n"));
+            IO.println("[1 - Etudes/2 - OTM/3 - Choreography/4 - Other]");
+            switch (in.nextLine()) {
+                case "1" -> {
+                    IO.println("How many hours?");
+                    etudeHours += in.nextDouble();
+                    in.nextLine(); // Clear leftover newline
+                }
+                case "2" -> {
+                    IO.println("How many hours?");
+                    otmHours += in.nextDouble();
+                    in.nextLine(); // Clear leftover newline
+                }
+                case "3" -> {
+                    IO.println("How many hours?");
+                    choreoHours += in.nextDouble();
+                    in.nextLine(); // Clear leftover newline
+                }
+                case "4" -> {
+                    IO.println("How many hours?");
+                    otherHours += in.nextDouble();
+                    in.nextLine(); // Clear leftover newline
+                }
             }
         } else if (response.equals("2")) {
             IO.println("Etudes: " + etudeHours + " hours");
