@@ -33,24 +33,69 @@ void main() {
             switch (in.nextLine()) {
                 case "1" -> {
                     IO.println("How many hours?");
-                    etudeHours += in.nextDouble();
-                    in.nextLine(); // Clear leftover newline
+                    // Check whether input is a number
+                    if (in.hasNextDouble()) {
+                        double num = in.nextDouble();
+                        // Check for negative hours
+                        if (num < 0.0) {
+                            IO.println("Hours cannot be negative");
+                        } else {
+                            etudeHours += num;
+                        }
+                    } else {
+                        IO.println("Hours must be a number");
+                    }
+                    in.nextLine(); // Clear leftover line/newline
                 }
                 case "2" -> {
                     IO.println("How many hours?");
-                    otmHours += in.nextDouble();
-                    in.nextLine(); // Clear leftover newline
+                    // Check whether input is a number
+                    if (in.hasNextDouble()) {
+                        double num = in.nextDouble();
+                        // Check for negative hours
+                        if (num < 0.0) {
+                            IO.println("Hours cannot be negative");
+                        } else {
+                            otmHours += num;
+                        }
+                    } else {
+                        IO.println("Hours must be a number");
+                    }
+                    in.nextLine(); // Clear leftover line/newline
                 }
                 case "3" -> {
                     IO.println("How many hours?");
-                    choreoHours += in.nextDouble();
-                    in.nextLine(); // Clear leftover newline
+                    // Check whether input is a number
+                    if (in.hasNextDouble()) {
+                        double num = in.nextDouble();
+                        // Check for negative hours
+                        if (num < 0.0) {
+                            IO.println("Hours cannot be negative");
+                        } else {
+                            choreoHours += num;
+                        }
+                    } else {
+                        IO.println("Hours must be a number");
+                    }
+                    in.nextLine(); // Clear leftover line/newline
                 }
                 case "4" -> {
                     IO.println("How many hours?");
-                    otherHours += in.nextDouble();
-                    in.nextLine(); // Clear leftover newline
+                    // Check whether input is a number
+                    if (in.hasNextDouble()) {
+                        double num = in.nextDouble();
+                        // Check for negative hours
+                        if (num < 0.0) {
+                            IO.println("Hours cannot be negative");
+                        } else {
+                            otherHours += num;
+                        }
+                    } else {
+                        IO.println("Hours must be a number");
+                    }
+                    in.nextLine(); // Clear leftover line/newline
                 }
+                default -> IO.println("Invalid category");
             }
         } else if (response.equals("2")) {
             IO.println("Etudes: " + etudeHours + " hours");
@@ -60,6 +105,8 @@ void main() {
             IO.println("Overall: " + (etudeHours + otmHours + choreoHours + otherHours) + " hours");
         } else if (response.equals("3")) {
             IO.println("Final hours:");
+        } else {
+            IO.println("Invalid option");
         }
     } while (!response.equals("3"));
 
@@ -70,7 +117,7 @@ void main() {
     IO.println("Other: " + otherHours + " hours");
     IO.println("Overall: " + (etudeHours + otmHours + choreoHours + otherHours) + " hours");
 
-    // Save hours to file
+    // Save hours to file (creates new file if one doesn't exist)
     try (BufferedWriter bw = new BufferedWriter(new FileWriter("hours.txt"))) {
         bw.write(String.valueOf(etudeHours));
         bw.newLine();
