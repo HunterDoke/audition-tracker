@@ -21,12 +21,15 @@ void main() {
     // Create the scanner
     Scanner in = new Scanner(System.in);
 
+    IO.println("=== Audition Tracker ===");
+
     // Main running loop handling adding and viewing hours
     String response;
     do {
-        IO.println("Add hours, view hours, or exit program?");
-        IO.println("[1 - Add/2 - View/3 - Exit]");
+        IO.println("Add hours, view hours, or save and exit the program?");
+        IO.println("[1 - Add/2 - View/3 - Save & Exit]");
         response = in.nextLine();
+        IO.println();
         if (response.equals("1")) {
             // Option 1 - Add hours to a category
             IO.println("Choose a category:");
@@ -34,71 +37,87 @@ void main() {
             switch (in.nextLine()) {
                 case "1" -> {
                     // Category 1 - Etude hours
+                    IO.println();
                     IO.println("How many hours?");
                     // Check whether input is a number
                     if (in.hasNextDouble()) {
                         double num = in.nextDouble();
                         // Check for negative hours
                         if (num < 0.0) {
+                            IO.println();
                             IO.println("Hours cannot be negative");
                         } else {
                             etudeHours += num;
                         }
                     } else {
+                        IO.println();
                         IO.println("Hours must be a number");
                     }
                     in.nextLine(); // Clear leftover line/newline
+                    IO.println();
                 }
                 case "2" -> {
                     // Category 2 - OTM (On the Move) hours
+                    IO.println();
                     IO.println("How many hours?");
                     // Check whether input is a number
                     if (in.hasNextDouble()) {
                         double num = in.nextDouble();
                         // Check for negative hours
                         if (num < 0.0) {
+                            IO.println();
                             IO.println("Hours cannot be negative");
                         } else {
                             otmHours += num;
                         }
                     } else {
+                        IO.println();
                         IO.println("Hours must be a number");
                     }
                     in.nextLine(); // Clear leftover line/newline
+                    IO.println();
                 }
                 case "3" -> {
                     // Category 3 - Choreography hours
+                    IO.println();
                     IO.println("How many hours?");
                     // Check whether input is a number
                     if (in.hasNextDouble()) {
                         double num = in.nextDouble();
                         // Check for negative hours
                         if (num < 0.0) {
+                            IO.println();
                             IO.println("Hours cannot be negative");
                         } else {
                             choreoHours += num;
                         }
                     } else {
+                        IO.println();
                         IO.println("Hours must be a number");
                     }
                     in.nextLine(); // Clear leftover line/newline
+                    IO.println();
                 }
                 case "4" -> {
                     // Category 4 - Other hours
+                    IO.println();
                     IO.println("How many hours?");
                     // Check whether input is a number
                     if (in.hasNextDouble()) {
                         double num = in.nextDouble();
                         // Check for negative hours
                         if (num < 0.0) {
+                            IO.println();
                             IO.println("Hours cannot be negative");
                         } else {
                             otherHours += num;
                         }
                     } else {
+                        IO.println();
                         IO.println("Hours must be a number");
                     }
                     in.nextLine(); // Clear leftover line/newline
+                    IO.println();
                 }
                 default -> IO.println("Invalid category");
             }
@@ -109,11 +128,13 @@ void main() {
             IO.println("Choreography: " + choreoHours + " hours");
             IO.println("Other: " + otherHours + " hours");
             IO.println("Overall: " + (etudeHours + otmHours + choreoHours + otherHours) + " hours");
+            IO.println();
         } else if (response.equals("3")) {
             // Option 3 - Exit the program
             IO.println("Final hours:");
         } else {
             IO.println("Invalid option");
+            IO.println();
         }
     } while (!response.equals("3"));
 
@@ -123,6 +144,7 @@ void main() {
     IO.println("Choreography: " + choreoHours + " hours");
     IO.println("Other: " + otherHours + " hours");
     IO.println("Overall: " + (etudeHours + otmHours + choreoHours + otherHours) + " hours");
+    IO.println();
 
     // Save hours to file (creates new file if one doesn't exist)
     try (BufferedWriter bw = new BufferedWriter(new FileWriter("hours.txt"))) {
@@ -133,6 +155,7 @@ void main() {
         bw.write(String.valueOf(choreoHours));
         bw.newLine();
         bw.write(String.valueOf(otherHours));
+        IO.println("Successfully saved to hours.txt");
     } catch (IOException e) {
         IO.println("Could not find/create hours.txt");
     }
