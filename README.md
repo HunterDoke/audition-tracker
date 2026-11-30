@@ -1,11 +1,13 @@
 # audition-tracker
 
-An command line tool that tracks time spent practicing certain categories of a drum corps audition.
+A command line tool that tracks time spent practicing certain categories of a drum corps audition.
 
 ## The Problem
 
 There are many different parts to a drum corps audition, 
-and it's difficult to not prioritize one over another too much.
+and it's difficult to not prioritize one over another too much. 
+I created this program because I myself am trying out for a drum corps, 
+and I want a way to keep track of my progress.
 
 ## How It Works
 
@@ -14,12 +16,12 @@ across four separate categories. The user selects one of the categories and adds
 an amount of time in hours and minutes that they spent practicing that day. The
 data can then export to a file, which the program can read the next time it is opened.
 
-![System diagram](AuditionTrackerFlowchart.drawio.png)
+![System diagram](AuditionTrackerFlowchartRevised.drawio.png)
 
 ## Tech Stack
 
 - **Language:** Java
-- **External Tools:** Scanner
+- **External Tools:** Scanner, FileReader, FileWriter
 
 ## Setup
 
@@ -33,7 +35,7 @@ Work in progress
 
 - [ ] Multiple users/accounts
 - [ ] Track dates of specific practice sessions
-- [ ] Handling specific edge cases
+- [ ] Ability to add/change categories
 
 ## Author
 
