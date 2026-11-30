@@ -25,11 +25,28 @@ data can then export to a file, which the program can read the next time it is o
 
 ## Setup
 
-Work in progress
+**Prerequisite:** Must have JDK 25+ installed.
+
+Clone the repository:
+```bash
+git clone https://github.com/HunterDoke/audition-tracker
+cd audition-tracker
+```
+
+Compile the program from the terminal:
+```bash
+mkdir -p out
+javac -d out src/Main.java
+```
 
 ## Usage
 
-Work in progress
+Run the program:
+```bash
+java -cp out Main
+```
+
+Navigate the tracker using the text on-screen. For example:
 
 ## Roadmap
 
