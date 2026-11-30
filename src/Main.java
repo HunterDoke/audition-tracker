@@ -28,10 +28,12 @@ void main() {
         IO.println("[1 - Add/2 - View/3 - Exit]");
         response = in.nextLine();
         if (response.equals("1")) {
+            // Option 1 - Add hours to a category
             IO.println("Choose a category:");
             IO.println("[1 - Etudes/2 - OTM/3 - Choreography/4 - Other]");
             switch (in.nextLine()) {
                 case "1" -> {
+                    // Category 1 - Etude hours
                     IO.println("How many hours?");
                     // Check whether input is a number
                     if (in.hasNextDouble()) {
@@ -48,6 +50,7 @@ void main() {
                     in.nextLine(); // Clear leftover line/newline
                 }
                 case "2" -> {
+                    // Category 2 - OTM (On the Move) hours
                     IO.println("How many hours?");
                     // Check whether input is a number
                     if (in.hasNextDouble()) {
@@ -64,6 +67,7 @@ void main() {
                     in.nextLine(); // Clear leftover line/newline
                 }
                 case "3" -> {
+                    // Category 3 - Choreography hours
                     IO.println("How many hours?");
                     // Check whether input is a number
                     if (in.hasNextDouble()) {
@@ -80,6 +84,7 @@ void main() {
                     in.nextLine(); // Clear leftover line/newline
                 }
                 case "4" -> {
+                    // Category 4 - Other hours
                     IO.println("How many hours?");
                     // Check whether input is a number
                     if (in.hasNextDouble()) {
@@ -98,19 +103,21 @@ void main() {
                 default -> IO.println("Invalid category");
             }
         } else if (response.equals("2")) {
+            // Option 2 - View hours in each category and total hours
             IO.println("Etudes: " + etudeHours + " hours");
             IO.println("OTM: " + otmHours + " hours");
             IO.println("Choreography: " + choreoHours + " hours");
             IO.println("Other: " + otherHours + " hours");
             IO.println("Overall: " + (etudeHours + otmHours + choreoHours + otherHours) + " hours");
         } else if (response.equals("3")) {
+            // Option 3 - Exit the program
             IO.println("Final hours:");
         } else {
             IO.println("Invalid option");
         }
     } while (!response.equals("3"));
 
-    // Print total hours one more time before saving to file
+    // Print total hours one more time before saving to file and exiting
     IO.println("Etudes: " + etudeHours + " hours");
     IO.println("OTM: " + otmHours + " hours");
     IO.println("Choreography: " + choreoHours + " hours");
