@@ -1,8 +1,22 @@
+import java.io.*;
+
 void main() {
-    double etudeHours = 0.0;
-    double otmHours = 0.0;
-    double choreoHours = 0.0;
-    double otherHours = 0.0;
+    double etudeHours;
+    double otmHours;
+    double choreoHours;
+    double otherHours;
+
+    try (BufferedReader br = new BufferedReader(new FileReader("hours.txt"))) {
+        etudeHours = Double.parseDouble(br.readLine());
+        otmHours = Double.parseDouble(br.readLine());
+        choreoHours = Double.parseDouble(br.readLine());
+        otherHours = Double.parseDouble(br.readLine());
+    } catch (IOException e) {
+        etudeHours = 0.0;
+        otmHours = 0.0;
+        choreoHours = 0.0;
+        otherHours = 0.0;
+    }
 
     while (true) {
         IO.println("Choose a category:");
@@ -23,4 +37,16 @@ void main() {
     IO.println("Choreography: " + choreoHours + " hours");
     IO.println("Other: " + otherHours + " hours");
     IO.println("Overall: " + (etudeHours + otmHours + choreoHours + otherHours) + " hours");
+
+    try (BufferedWriter bw = new BufferedWriter(new FileWriter("hours.txt"))) {
+        bw.write(String.valueOf(etudeHours));
+        bw.newLine();
+        bw.write(String.valueOf(otmHours));
+        bw.newLine();
+        bw.write(String.valueOf(choreoHours));
+        bw.newLine();
+        bw.write(String.valueOf(otherHours));
+    } catch (IOException e) {
+        IO.println("Could not find/create hours.txt");
+    }
 }
