@@ -78,6 +78,10 @@ Successfully saved to crown.txt
 
 The tracker data is saved to a local text file created by the program.
 
+## Demo
+
+[https://youtu.be/K9pRbYLaVSY?si=bO3ZVf8OhvuqH4Nk](https://youtu.be/K9pRbYLaVSY?si=bO3ZVf8OhvuqH4Nk)
+
 ## Roadmap
 
 - [x] Multiple users/accounts
