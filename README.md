@@ -49,36 +49,38 @@ java -cp out Main
 Navigate the tracker using the text on-screen. For example:
 ```
 === Audition Tracker ===
+Enter audition name:
+crown
 Add hours, view hours, or save and exit the program?
 [1 - Add/2 - View/3 - Save & Exit]
 1
 
 Choose a category:
 [1 - Etudes/2 - OTM/3 - Choreography/4 - Other]
-2
+3
 
 How many hours?
-1.5
+2
 
 Add hours, view hours, or save and exit the program?
 [1 - Add/2 - View/3 - Save & Exit]
 3
 
 Final hours:
-Etudes: 18.0 hours
-OTM: 18.8 hours
-Choreography: 7.5 hours
-Other: 3.0 hours
-Overall: 47.3 hours
+Etudes: 5.0 hours
+OTM: 6.5 hours
+Choreography: 2.0 hours
+Other: 0.0 hours
+Overall: 13.5 hours
 
-Successfully saved to hours.txt
+Successfully saved to crown.txt
 ```
 
 The tracker data is saved to a local text file created by the program.
 
 ## Roadmap
 
-- [ ] Multiple users/accounts
+- [x] Multiple users/accounts
 - [ ] Track dates of specific practice sessions
 - [ ] Ability to add/change categories
 
