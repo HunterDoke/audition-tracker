@@ -41,12 +41,40 @@ javac -d out src/Main.java
 
 ## Usage
 
-Run the program:
+Run the program from the project root:
 ```bash
 java -cp out Main
 ```
 
 Navigate the tracker using the text on-screen. For example:
+```
+=== Audition Tracker ===
+Add hours, view hours, or save and exit the program?
+[1 - Add/2 - View/3 - Save & Exit]
+1
+
+Choose a category:
+[1 - Etudes/2 - OTM/3 - Choreography/4 - Other]
+2
+
+How many hours?
+1.5
+
+Add hours, view hours, or save and exit the program?
+[1 - Add/2 - View/3 - Save & Exit]
+3
+
+Final hours:
+Etudes: 18.0 hours
+OTM: 18.8 hours
+Choreography: 7.5 hours
+Other: 3.0 hours
+Overall: 47.3 hours
+
+Successfully saved to hours.txt
+```
+
+The tracker data is saved to a local text file created by the program.
 
 ## Roadmap
 
