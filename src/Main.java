@@ -4,24 +4,28 @@ void main() {
     double choreoHours;
     double otherHours;
 
+    // Create the scanner
+    Scanner in = new Scanner(System.in);
+
+    IO.println("=== Audition Tracker ===");
+    IO.println("Enter audition name:");
+
+    String audition = in.nextLine();
+
     // Read hours from file
-    try (BufferedReader br = new BufferedReader(new FileReader("hours.txt"))) {
+    try (BufferedReader br = new BufferedReader(new FileReader(audition + ".txt"))) {
         etudeHours = Double.parseDouble(br.readLine());
         otmHours = Double.parseDouble(br.readLine());
         choreoHours = Double.parseDouble(br.readLine());
         otherHours = Double.parseDouble(br.readLine());
     } catch (IOException e) {
         // If the file doesn't exist, initialize all hours to 0
+        IO.println(audition + " doesn't yet exist, new file will be created upon saving");
         etudeHours = 0.0;
         otmHours = 0.0;
         choreoHours = 0.0;
         otherHours = 0.0;
     }
-
-    // Create the scanner
-    Scanner in = new Scanner(System.in);
-
-    IO.println("=== Audition Tracker ===");
 
     // Main running loop handling adding and viewing hours
     String response;
@@ -147,7 +151,7 @@ void main() {
     IO.println();
 
     // Save hours to file (creates new file if one doesn't exist)
-    try (BufferedWriter bw = new BufferedWriter(new FileWriter("hours.txt"))) {
+    try (BufferedWriter bw = new BufferedWriter(new FileWriter(audition + ".txt"))) {
         bw.write(String.valueOf(etudeHours));
         bw.newLine();
         bw.write(String.valueOf(otmHours));
@@ -155,8 +159,8 @@ void main() {
         bw.write(String.valueOf(choreoHours));
         bw.newLine();
         bw.write(String.valueOf(otherHours));
-        IO.println("Successfully saved to hours.txt");
+        IO.println("Successfully saved to " + audition + ".txt");
     } catch (IOException e) {
-        IO.println("Could not find/create hours.txt");
+        IO.println("Could not find/create " + audition + ".txt, not saved");
     }
 }
